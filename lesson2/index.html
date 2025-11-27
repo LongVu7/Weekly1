@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Vo Long Vu</title>
+    <!-- Import Styles -->
+    <link rel="stylesheet" href="./assets/styles.css" />
+    <!-- Import Vue.js -->
+    <script src="https://unpkg.com/vue@3.0.11/dist/vue.global.js"></script>
+  </head>
+  <body>
+    <div id="app">
+      <div class="nav-bar"></div>
+      
+      <div class="product-display">
+        <div class="product-container">
+          <div class="product-image">
+          <!-- image goes here -->
+           <img v-bind:src="image">
+          </div>
+          <div class="product-info">
+            <h1>Product: {{ product }} </h1>
+            <!-- //==Task2==// Challenge code: Description -->
+            <p>Description: {{ description }}</p>
+            <!-- //==Task3==// Challenge code: URL href -->
+            <a v-bind:href="url">Product links</a>
+            <!-- Inventory Status -->
+            <div class="product-inventory">
+              <p v-if="inventory > 10">Inventory: In Stock</p>
+              <p v-else-if="inventory <= 10 && inventory > 0">Inventory: Almost sold out</p>
+              <p v-else>Inventory: Out of Stock</p>
+            </div>
+            <!-- //==Task4==// Challenge code: Sale Status -->
+            <div class="product-sale">
+              <p v-if="onSale === true">OnSale Status: On Sale!</p>
+              <p v-else>OnSale Status: Not on Sale</p>
+            </div>
+            <!-- mouseover event handiling -->
+            <div 
+              v-for="variant in variants" 
+              :key="variant.id"
+              @mouseover="updateImage(variant.image)"
+              class="color-circle"
+              :style="{ backgroundColor: variant.color }"
+            >
+              <p></p>
+            </div>
+
+          <!-- Cart -->
+            <div class="cart">Cart({{ cart }})</div>
+            <button 
+              class="button"
+              :class="{ disabledButton: !cart }"
+              @click="addToCart">
+              Add to Cart
+            </button>
+
+          <!-- Task4: Stock Status -->
+          <div>
+            <p v-if="inStock">Instock Status: In Stock</p>
+            <p v-else>Instock Status: Out of Stock</p>
+          </div>Product details:
+          <ul>
+            <li v-for="detail in details">{{ detail }}</li>
+          </ul>
+
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+
+    
+      
+    <!-- Import App -->
+    <script src="./main.js"></script>
+
+    <!-- Mount App -->
+     <script>
+      const mountedApp = app.mount('#app')
+     </script>
+  </body>
+</html>
